@@ -1,0 +1,17 @@
+Compiler: g++
+Version: std=c++20
+Output: htodo
+
+InputFiles {
+    src/**/*.cpp
+}
+
+Includes {
+    include
+}
+
+Flags {
+    -Wall
+    -Wextra
+    -pedantic
+}
