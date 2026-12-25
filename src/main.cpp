@@ -89,8 +89,19 @@ This program is licensed under the MIT License. See "--license" for details.)";
     return 0;
 }
 
+std::filesystem::path get_data_dir() {
+#ifdef _WIN32
+    return "C:/Help_Industries/Help_Todo/data";
+#else
+    if (const char *home = std::getenv("HOME"); home && *home) {
+        return std::filesystem::path(home) / ".local" / "share" / "Help_Industries" / "Help_Todo" / "data";
+    }
+    return std::filesystem::current_path() "Help_Industries" / "Help_Todo" / "data";
+#endif
+}
+
 int main(int argc, char *argv[]) {
-    std::filesystem::path filename = "C:\\Help_Industries\\Help_Todo\\data.txt";
+    std::filesystem::path filename = get_data_dir() / "data.txt";
     Todo todo({}, filename.string());
     std::filesystem::create_directories(filename.parent_path());
 

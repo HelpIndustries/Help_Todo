@@ -20,7 +20,7 @@ htodo --dumpversion
 htodo --license
 ```
 
-Saved tasks are stored in `C:/Help_Snip/data/tasks.txt`.
+Saved tasks are stored in `C:/Help_Industries/Help_Snip/data/data.txt` for windows and `~/.local/share/Help_Industries/Help_Todo/data/data.txt` on Linux.
 
 ## Commands
 
